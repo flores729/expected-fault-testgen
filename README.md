@@ -1,81 +1,61 @@
 # 의존 관계 분석과 예상 오류 검증에 기반한 LLM 활용 단위 테스트 생성
 
-Java 메서드 하나를 받아 단위 테스트를 생성하고, 생성된 테스트가 실제 결함을 탐지하는지 Defects4J에서 평가한다. 논문의 실험(RQ1~RQ3)에 사용한 소스 코드, 프롬프트, 실험 대상, 실험 결과를 담았다.
+Java 메서드의 단위 테스트를 생성하고, 생성된 테스트가 실제 결함을 탐지하는지 Defects4J에서 평가한다.
 
 ```
 testgen/          소스 코드 (steps: 11단계, flows: 비교 구성, prompts: 프롬프트)
 parser/           ①에서 사용하는 Java 파서
 config/           방법, 모델, 실행 환경의 설정
-data/             실험 대상: Defects4J의 메서드 318개 (Zhao 등의 벤치마크)
+data/             실험 대상: Defects4J의 메서드 318개
 results/          실험 결과 (실행마다 CSV 하나, 메서드마다 한 줄)
-figures/          파이프라인 그림
 ```
 
 ## 파이프라인
 
 <img src="figures/pipeline.png" width="420">
 
-메서드 하나에 대해 아래 11단계를 수행한다. 소스는 `testgen/steps/`에 단계마다 파일 하나로 있고, LLM에 보내는 프롬프트는 `testgen/prompts/`에 있다.
+| 구간 | 단계 | 수행 |
+|---|---|---|
+| A. 대상 코드 분석 | ① 문맥 수집 | 도구 |
+| | ② 의존 관계 분석 | LLM |
+| B. 예상 오류 기반 테스트 설계 | ③ 검증 대상 선정 | LLM |
+| | ④ 예상 오류 도출 | LLM |
+| | ⑤ 테스트 시나리오 설계 | LLM |
+| C. 테스트 생성 | ⑥ 테스트 구현 | LLM |
+| | ⑦ 예상 오류 주입 | LLM |
+| D. 실행 및 탐지 확인 | ⑧ 테스트 실행 | 도구 |
+| | ⑨ 탐지 확인 | 도구 |
+| | ⑩ 테스트 구성 | 도구 |
+| | ⑪ 생성 테스트 평가 | 도구 |
 
-| 구간 | 단계 | 수행 | 내용 |
-|---|---|---|---|
-| A. 대상 코드 분석 | ① 문맥 수집 | 도구 | 대상 메서드의 소스와 문서 주석, 이 메서드가 사용하는 메서드와 필드, 상수, 타입, 객체 생성 예, 이 메서드를 호출하는 코드를 수집 |
-| | ② 의존 관계 분석 | LLM | 메서드의 결과가 무엇에 따라 달라지는지(관계)를 분석 |
-| B. 예상 오류 기반 테스트 설계 | ③ 검증 대상 선정 | LLM | 관계 중 검증이 필요한 것을 검증 대상으로 선정 |
-| | ④ 예상 오류 도출 | LLM | 검증 대상마다 발생할 수 있는 잘못된 동작을 예상 오류로 도출 |
-| | ⑤ 테스트 시나리오 설계 | LLM | 예상 오류가 있는 코드와 원래 코드의 결과가 달라지는 입력과 기대 결과를 설계 |
-| C. 테스트 생성 | ⑥ 테스트 구현 | LLM | 시나리오를 테스트로 구현하고, 컴파일되지 않거나 원래 코드에서 통과하지 못하면 보완 |
-| | ⑦ 예상 오류 주입 | LLM | 예상 오류를 코드로 구현하여 원래 코드의 사본에 반영 |
-| D. 실행 및 탐지 확인 | ⑧ 테스트 실행 | 도구 | 테스트를 원래 코드와 예상 오류를 주입한 코드에서 실행 |
-| | ⑨ 탐지 확인 | 도구 | 예상 오류를 탐지한 것과 탐지하지 못한 것으로 구분 |
-| | ⑩ 테스트 구성 | 도구 | 모든 회차의 유효한 테스트를 모아 최종 테스트로 확정 |
-| | ⑪ 생성 테스트 평가 | 도구 | 최종 테스트의 실제 결함 탐지 여부와 토큰 사용량을 수집 |
-
-⑤에서 ⑨까지가 한 회차이며, 회차마다 테스트를 최대 5개 생성하고 3회차까지 반복한다. 탐지하지 못한 예상 오류가 있으면 다음 회차의 ⑤에서 시나리오를 추가로 설계하고, 모두 탐지하였으면 ④에서 예상 오류를 추가로 도출한다. 추가로 도출한 예상 오류까지 모두 탐지하거나 3회차에 도달하면 반복을 종료한다.
-
-테스트는 결함이 수정된 버전(원래 코드)에서 생성하며, 결함이 있는 버전은 ⑪의 평가에만 사용한다. 평가에서는 생성된 테스트를 결함이 수정된 버전에서 실행하여 통과하지 못하는 테스트를 제외하고, 남은 테스트 중 결함이 있는 버전에서 통과하지 못하는 테스트가 하나라도 있으면 그 메서드의 실제 결함을 탐지한 것으로 판단한다.
+⑤에서 ⑨까지가 한 회차이며, 회차마다 테스트를 최대 5개 생성하고 3회차까지 반복한다.
 
 ## 실행 방법
 
-### 준비
-
-- Linux, Python 3.10 이상(`pip install pyyaml`), JDK 11, Maven
-- [Defects4J](https://github.com/rjust/defects4j) v3.0.1
-- Java 파서 빌드: `mvn -q -B -f parser/pom.xml package`
-- OpenRouter API 키: `export OPENROUTER_API_KEY=<키>`
-- `config/local.yaml`에서 Defects4J의 위치(`d4j_home`)와 작업자 수(`workers`)를 환경에 맞게 수정
-
-### 실행
-
-실행 하나는 메서드 318개 전체를 대상으로 한다.
+준비: Linux, Python 3.10 이상(`pip install pyyaml`), JDK 11, Maven, [Defects4J](https://github.com/rjust/defects4j) v3.0.1
 
 ```bash
+mvn -q -B -f parser/pom.xml package          # Java 파서 빌드
+export OPENROUTER_API_KEY=<키>
+# config/local.yaml에서 Defects4J의 위치(d4j_home)를 수정
+
 python -m testgen.batch --run-id <run-id> --sample data/methods_318.txt -- --model <모델> --drop-checkout <구성 옵션>
+python -m testgen.results runs/<run-id> --csv results/<이름>.csv
+python -m testgen.results results/*.csv      # 탐지율, 메서드당 테스트 개수, 메서드당 토큰 사용량
 ```
 
-| 구성 | 과정 | 구성 옵션 |
-|---|---|---|
-| Zhao 등의 방식 (재구현) | 대상 메서드와 클래스 정보로 테스트를 한 번 생성하고, 컴파일되지 않는 부분은 삭제 | `--flow published` |
-| C0 (LLM 단독 생성) | 대상 메서드와 클래스 정보로 회차마다 테스트를 최대 5개 생성하여 보완하고, 3회차까지 반복 | `--flow c0` |
-| C1 (관계 분석 구성) | C0에 ①, ②, ③을 추가하여 검증 대상마다 시나리오를 설계하고 테스트로 구현 | `--flow c1` |
-| C2 (본 연구) | C1에 예상 오류를 사용하는 ④, ⑦, ⑨를 추가 | 없음 |
+| 구성 | 구성 옵션 |
+|---|---|
+| Zhao 등의 방식 (재구현) | `--flow published` |
+| C0 (LLM 단독 생성) | `--flow c0` |
+| C1 (관계 분석 구성) | `--flow c1` |
+| C2 (본 연구) | 없음 |
 
-모델은 `or-muse-ember`를 사용하였고, RQ3에서는 C2를 `or-glm-5.3-flash`와 `or-deepseek-v4.1-flash`로도 실행하였다. 모델과 응답 길이 상한은 `config/model/`에서, 회차 수와 회차마다의 테스트 개수는 `config/default.yaml`에서 설정한다.
-
-재구현과 C0에서는 ①의 파서를 대상 메서드와 클래스 정보를 읽는 데만 사용한다.
-
-실행 결과는 `runs/<run-id>/` 아래에 메서드마다 저장되며, 단계별 산출물과 LLM에 보낸 프롬프트, 받은 응답, 생성된 테스트가 포함된다. 멈춘 실행은 같은 명령의 `--` 앞에 `--resume`을 추가하여 이어서 실행한다.
-
-### 결과 집계
-
-```bash
-python -m testgen.results runs/<run-id> --csv results/<이름>.csv    # 실행 결과를 메서드마다 한 줄인 CSV로 저장
-python -m testgen.results results/*.csv                              # 탐지율, 메서드당 테스트 개수, 메서드당 토큰 사용량을 출력
-```
+모델: `or-muse-ember`, `or-glm-5.3-flash`, `or-deepseek-v4.1-flash`
 
 ## 실험 결과
 
-아래 수치는 `python -m testgen.results results/*.csv`로 출력되는 값이다. 탐지율은 메서드 318개 중 실제 결함을 탐지한 메서드의 비율이다. 응답이 길이 상한에서 잘려 생성이 취소된 메서드는 결함을 탐지하지 못한 것으로 간주하며, 메서드당 테스트 개수와 메서드당 토큰 사용량에서는 제외한다.
+`python -m testgen.results results/*.csv`로 출력되는 값이다.
 
 ### RQ1. 생성 효과 (Muse Ember)
 
@@ -84,45 +64,18 @@ python -m testgen.results results/*.csv                              # 탐지율
 | Zhao 등의 방식 (재구현) | 56.0 | 17.1 | `results/zhao_reimpl_muse.csv` |
 | 본 연구 | 77.7 | 9.8 | `results/c2_muse.csv` |
 
-생성된 테스트에서 3개, 5개, 10개를 무작위로 선택하여 사용할 때의 평균 탐지율(%)이며, 괄호 안은 이를 그 개수로 나눈 테스트 개수 대비 탐지율(%/개)이다. 생성된 테스트가 그보다 적은 메서드에서는 모든 테스트를 사용한다.
-
-| 방법 | 3개 | 5개 | 10개 |
-|---|---|---|---|
-| Zhao 등의 방식 (재구현) | 30.6 (10.2) | 38.7 (7.7) | 48.2 (4.8) |
-| 본 연구 | 48.2 (16.1) | 61.9 (12.4) | 76.0 (7.6) |
-
 ### RQ2. 구성 요소별 기여 (Muse Ember)
 
-| 구성 | 의존 관계 분석 | 예상 오류 | 탐지율(%) | 메서드당 테스트 개수(개) | 결과 파일 |
-|---|---|---|---|---|---|
-| C0 (LLM 단독 생성) | × | × | 67.0 | 14.3 | `results/c0_muse.csv` |
-| C1 (관계 분석 구성) | ○ | × | 72.6 | 12.5 | `results/c1_muse.csv` |
-| C2 (본 연구) | ○ | ○ | 77.7 | 9.8 | `results/c2_muse.csv` |
-
-생성된 테스트에서 같은 개수를 무작위로 선택하여 사용할 때의 평균 탐지율(%)이다.
-
-| 구성 | 3개 | 5개 | 10개 |
+| 구성 | 탐지율(%) | 메서드당 테스트 개수(개) | 결과 파일 |
 |---|---|---|---|
-| C0 (LLM 단독 생성) | 35.4 | 45.5 | 59.6 |
-| C1 (관계 분석 구성) | 43.7 | 56.2 | 69.6 |
-| C2 (본 연구) | 48.2 | 61.9 | 76.0 |
+| C0 (LLM 단독 생성) | 67.0 | 14.3 | `results/c0_muse.csv` |
+| C1 (관계 분석 구성) | 72.6 | 12.5 | `results/c1_muse.csv` |
+| C2 (본 연구) | 77.7 | 9.8 | `results/c2_muse.csv` |
 
 ### RQ3. 생성 비용 (C2)
 
-| 모델 | 메서드당 토큰 사용량(토큰) | 탐지율(%) | 취소된 메서드 개수(개) | 결과 파일 |
-|---|---|---|---|---|
-| Muse Ember | 112,307 | 77.7 | 0 | `results/c2_muse.csv` |
-| GLM 5.3 Flash | 162,662 | 71.1 | 16 | `results/c2_glm.csv` |
-| DeepSeek V4.1 Flash | 204,940 | 65.4 | 37 | `results/c2_deepseek.csv` |
-
-Muse Ember에서 메서드당 토큰 사용량은 재구현 5,151토큰, C0 20,105토큰, C1 61,745토큰이다.
-
-### 결과 파일의 열
-
-`row`(실험 대상 목록의 행), `project`, `bug`, `method`, `finished`(생성이 끝났으면 1, 취소되었으면 0), `detected`(실제 결함을 탐지하였으면 1), `tests`(생성된 테스트 개수), `detecting_tests`(그중 실제 결함을 탐지한 테스트 개수), `tokens_in`, `tokens_out`(입력 토큰과 출력 토큰)
-
-## 참고
-
-실험 대상과 재구현의 프롬프트는 다음 연구의 공개 자료를 따른다.
-
-J. Zhao, S. Zhou, and E. Cohen, "Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)," Proceedings of the ACM on Software Engineering, Vol. 3, No. ISSTA, Article ISSTA002, 2026.
+| 모델 | 메서드당 토큰 사용량(토큰) | 탐지율(%) | 결과 파일 |
+|---|---|---|---|
+| Muse Ember | 112,307 | 77.7 | `results/c2_muse.csv` |
+| GLM 5.3 Flash | 162,662 | 71.1 | `results/c2_glm.csv` |
+| DeepSeek V4.1 Flash | 204,940 | 65.4 | `results/c2_deepseek.csv` |
