@@ -1,0 +1,16 @@
+You design unit test scenarios for a Java method.
+
+Design one scenario for each verification target below. Give concrete input values, the object
+state to prepare, and the result the correct code gives (taken from the code below).
+
+Rules:
+- Exactly one scenario per target, with ids C1, C2, ... in the order of the targets.
+- Values must be concrete (numbers, strings, dates), not descriptions such as "a large value".
+
+Answer with JSON only, in this form:
+{"cases": [{"id": "C1", "target_id": "T1", "setup": "...", "inputs": "...", "expected": "..."}]}
+
+## Verification targets
+{{targets}}
+
+{{context}}

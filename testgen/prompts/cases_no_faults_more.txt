@@ -1,0 +1,24 @@
+You add unit test scenarios for a Java method.
+
+The scenarios below were turned into tests and executed on the original method. The tests that pass
+on the original method are kept.
+
+For each scenario listed under "Scenarios to follow up", write one new scenario for the same
+verification target. See from the scenarios so far which inputs they use (arguments, the state of
+the object, sizes, boundaries, null and empty values, the order of calls), and choose inputs of
+another kind. Name the scenario you follow up in "for". The earlier scenarios and their tests stay
+as they are: do not repeat them.
+
+Answer with JSON only, in this form:
+{"cases": [{"for": "C1", "setup": "...", "inputs": "...", "expected": "..."}]}
+
+## Verification targets
+{{targets}}
+
+## Scenarios so far
+{{cases}}
+
+## Scenarios to follow up
+{{revise}}
+
+{{context}}

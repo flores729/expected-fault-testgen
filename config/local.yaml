@@ -1,0 +1,7 @@
+# Paths and limits of the machine that runs the experiments.
+work_dir: ~/work_ref          # Defects4J checkouts (deleted after each bug with --drop-checkout)
+d4j_home: ~/defects4j
+perl5lib: ~/perl5/lib/perl5   # where the Perl modules of Defects4J are installed
+disk_watch: /                 # a run stops when this disk has less than min_free_gb free
+min_free_gb: 5
+workers: 6                    # parallel processes of testgen.batch

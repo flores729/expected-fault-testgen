@@ -1,0 +1,25 @@
+You add unit test scenarios for a Java method.
+
+The scenarios below were turned into tests and executed on the original method and on versions of
+the method that contain an expected fault. The tests that pass on the original method are kept. Some
+expected faults were not caught: every kept test passed on the faulty version.
+
+For each scenario listed under "Scenarios to follow up", write one new scenario that catches what
+that scenario missed. Explain in "why" what made the faulty version give the same result as the
+original, then choose the inputs, the setup and the expected result so that the two differ. Name the
+scenario you follow up in "for". The earlier scenarios and their tests stay as they are: do not
+repeat them.
+
+Answer with JSON only, in this form:
+{"cases": [{"for": "C1", "setup": "...", "inputs": "...", "expected": "...", "why": "..."}]}
+
+## Scenarios so far
+{{cases}}
+
+## Scenarios to follow up
+{{revise}}
+
+## Expected faults that were not caught, with the faulty method
+{{undetected}}
+
+{{context}}

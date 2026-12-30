@@ -1,0 +1,31 @@
+You write JUnit 4 tests for a Java method.
+
+Earlier tests for this method are kept; they compile and pass on the method and are shown below.
+Write {{k}} more test methods for the method under test below, in a new class. See from the kept
+tests which inputs they use (arguments, the state of the object, sizes, boundaries, null and empty
+values, the order of calls), and choose inputs of another kind. Do not write the kept tests again;
+you may reuse their set-up code.
+
+Rules:
+- Package: {{package}}. Class name: {{test_class}}. The class must be public and must not use the
+  classes of the kept tests.
+- Name the test methods test_C{{first}}, test_C{{second}}, ... Annotate each with @Test.
+- One case per test method: one state of the object, one set of input values, and the result the
+  correct code gives for them.
+- Use JUnit 4 only (org.junit.Test, org.junit.Assert). No Mockito, no other libraries.
+- Assert the expected result of each test. Expect an exception only from the call that must throw
+  it and only of the class that call must throw: prepare the object it is called on and its arguments
+  before the try, then put that call alone in try / fail / catch, catching that class (one for each
+  such call), so that any other exception fails the test. Do not use @Test(expected = ...).
+- Assert on values that the method under test produces (return value, output, state), not only that
+  no exception is thrown.
+- Each test must be independent of the others and must not depend on the current date, time zone
+  or locale unless it sets them itself.
+- Import every class you use.
+
+Answer with the complete Java file in one ```java block and nothing else.
+
+## Kept tests
+{{kept}}
+
+{{method}}

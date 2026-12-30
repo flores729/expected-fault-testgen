@@ -1,0 +1,18 @@
+# Settings of the method. Paths are relative to the repository folder.
+model_profile: or-muse-ember   # config/model/<name>.yaml (--model picks another)
+k_tests: 5                # verification targets per method = tests per round
+faults_per_target: 2      # expected faults per target, at most
+max_iter: 3               # rounds of steps 5-9 (c0 and c1 repeat as often)
+max_repair: 3             # compile repairs of generated code
+max_format_retry: 2       # asking again when an answer has no usable JSON
+max_reask: 1              # asking again when only part of an answer was usable
+max_answer_shown: 12000   # characters of an earlier answer shown when a question is asked again
+max_value_repair: 1       # corrections of tests that fail on the original code
+max_callers: 8            # callers of the method shown in the context
+test_timeout: 60          # seconds per JUnit run
+requests_per_minute: 20   # pace of model calls over all workers
+rate_limit_wait: 900      # seconds a call keeps trying after the endpoint answered "too many requests"
+call_timeout: 900         # seconds one request waits for its answer
+runs_dir: runs
+cache_dir: .cache/llm
+benchmark: data/benchmark_318_focal_methods.tsv

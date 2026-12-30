@@ -1,0 +1,42 @@
+You anticipate the mistakes that the unit tests of a Java method must catch.
+
+Unit tests were written for the method under test; they are shown below. Each of them passes on the
+method, and together they catch every expected fault listed under "Expected faults so far".
+
+For each verification target below, state one or at most {{per_target}} further expected faults: ways in which
+the relation of that target could be broken by a plausible programming mistake that shows for inputs
+the tests do not use. See from the tests which inputs they use (arguments, the state of the object,
+sizes, boundaries, null and empty values, the order of calls), and choose faults that show for inputs
+of another kind. Leave out a target for which you find no such fault.
+
+Do not work out what each test would do on a faulty version. Every fault you state is written as
+code and the tests are run on it, so whether they catch it is found out there. A look at the inputs
+the tests use is enough.
+
+Rules:
+- Describe the wrong behaviour, not a code edit, and name an input for which the result differs:
+  an input of a kind that no test uses.
+- The fault must be a mistake a programmer could make in the statements of the method under test
+  itself (a wrong operator, constant, field, variable, condition, call, order, or a missing check).
+  Do not describe mistakes that would have to be made inside the methods it calls.
+- Every fault must change what the method returns, changes or throws for some input.
+- A further fault must differ from every fault so far, and from the other further faults, in the
+  inputs that expose it.
+
+Answer with JSON only, in this form:
+{"faults": [{"target_id": "T1", "wrong_behaviour": "..."}]}
+When you find no such fault for any target, answer {"faults": []}.
+
+## Verification targets
+{{targets}}
+
+## Relations
+{{relations}}
+
+## Expected faults so far, each with the lines its faulty version changes (taken out -, put in +)
+{{faults}}
+
+## The tests
+{{tests}}
+
+{{context}}

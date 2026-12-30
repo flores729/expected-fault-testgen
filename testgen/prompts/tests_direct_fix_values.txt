@@ -1,0 +1,28 @@
+Some tests in the JUnit 4 class below do not pass on the method under test. The method under test
+is correct: what it actually does is the expected behaviour. The tests are wrong.
+
+Fix only the failing tests listed below.
+
+Rules:
+- When an expected value is wrong, replace it with the value the method really produces (the
+  failure message shows it). Keep what the test observes: do not delete the assertion and do not
+  replace it by a weaker one.
+- When the test fails before reaching its assertion (a set-up call throws), fix the set-up so that
+  the test reaches its assertion.
+- Expect an exception only from the call that must throw it and only of the class that call must
+  throw: prepare the object it is called on and its arguments before the try, then put that call
+  alone in try / fail / catch, catching that class (one for each such call), so that any other
+  exception fails the test. Do not use @Test(expected = ...).
+- Keep the package, the class name, the names of all test methods and the tests that already pass.
+
+Answer with the complete Java file in one ```java block and nothing else.
+
+## Failing tests (result on the correct method)
+{{failures}}
+
+## Test class
+```java
+{{code}}
+```
+
+{{method}}

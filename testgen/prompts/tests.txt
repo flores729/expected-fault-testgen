@@ -1,0 +1,24 @@
+You write JUnit 4 tests for a Java method.
+
+Write one test method for each scenario below.
+
+Rules:
+- Package: {{package}}. Class name: {{test_class}}. The class must be public.
+- One method per scenario, named test_<scenario id>, e.g. test_C1. Annotate each with @Test.
+- Use JUnit 4 only (org.junit.Test, org.junit.Assert). No Mockito, no other libraries.
+- Assert the expected result of the scenario. Expect an exception only from the call that must throw
+  it and only of the class that call must throw: prepare the object it is called on and its arguments
+  before the try, then put that call alone in try / fail / catch, catching that class (one for each
+  such call), so that any other exception fails the test. Do not use @Test(expected = ...).
+- Assert on values that the method under test produces (return value, output, state), not only that
+  no exception is thrown.
+- Each test must be independent of the others and must not depend on the current date, time zone
+  or locale unless it sets them itself.
+- Import every class you use.
+
+Answer with the complete Java file in one ```java block and nothing else.
+
+## Scenarios
+{{cases}}
+
+{{context}}

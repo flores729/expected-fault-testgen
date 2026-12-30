@@ -1,0 +1,25 @@
+The rewritten Java method below cannot be used in place of the original method. Write it again.
+
+Rules:
+- Keep the signature and the wrong behaviour that was introduced.
+- Change only what is needed.
+
+Answer with the complete method in one ```java block and nothing else.
+
+## Wrong behaviour that the method must show
+{{wrong_behaviour}}
+
+## Why it cannot be used
+{{reason}}
+
+## Rewritten method
+```java
+{{code}}
+```
+
+## Original method
+```java
+{{method}}
+```
+
+{{context}}

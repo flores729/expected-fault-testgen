@@ -1,0 +1,21 @@
+You design unit test scenarios for a Java method.
+
+Design one scenario for each verification target below. A scenario must make the correct code and
+the expected faults of its target give different observable results. Give concrete input values,
+the object state to prepare, and the result the correct code gives (taken from the code below).
+
+Rules:
+- Exactly one scenario per target, with ids C1, C2, ... in the order of the targets.
+- "fault_ids" lists the expected faults the scenario is meant to catch.
+- Values must be concrete (numbers, strings, dates), not descriptions such as "a large value".
+
+Answer with JSON only, in this form:
+{"cases": [{"id": "C1", "target_id": "T1", "fault_ids": ["F1"], "setup": "...", "inputs": "...", "expected": "..."}]}
+
+## Verification targets
+{{targets}}
+
+## Expected faults
+{{faults}}
+
+{{context}}

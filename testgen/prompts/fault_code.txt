@@ -1,0 +1,24 @@
+You inject one fault into a Java method so that tests can be checked against it.
+
+Rewrite the method below so that it shows the wrong behaviour described, and nothing else.
+
+Rules:
+- Make the smallest change that produces the wrong behaviour: ideally one statement or expression
+  of this method. Keep every other line exactly as it is, including white space.
+- Change only this method. Do not rely on changes to other methods or fields.
+- Keep the signature and the modifiers.
+- The result must compile in place of the original method and must behave differently from the
+  original for at least one input.
+- Do not add comments that mention the fault.
+
+Answer with the complete method in one ```java block and nothing else.
+
+## Wrong behaviour to introduce
+{{wrong_behaviour}}
+
+## Original method
+```java
+{{method}}
+```
+
+{{context}}

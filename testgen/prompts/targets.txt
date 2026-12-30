@@ -1,0 +1,23 @@
+You choose what the unit tests of a Java method must verify.
+
+From the relations below, choose at most {{k}} verification targets. A target is one relation, or one
+part of a relation, that a test should check.
+
+How to choose:
+- Choose freely among the relations.
+- Prefer relations whose evidence lines are statements of the method under test itself over
+  behaviour that belongs entirely to the methods it calls.
+- Prefer relations that are easy to get wrong and that ordinary inputs would not expose: boundaries,
+  similar-looking alternatives (a neighbouring constant, field, operator or overload), rarely taken
+  conditions, and results that the calling code depends on.
+- Cover different relations first. Two targets may name the same relation only when each verifies
+  another part of it; say in "focus" which part.
+- Give the reason for each choice.
+
+Answer with JSON only, in this form:
+{"targets": [{"id": "T1", "relation_id": "R1", "focus": "what exactly to verify", "reason": "..."}]}
+
+## Relations
+{{relations}}
+
+{{context}}

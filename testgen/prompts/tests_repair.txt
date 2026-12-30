@@ -1,0 +1,18 @@
+The JUnit 4 test class below does not compile. Fix the compilation errors.
+
+Rules:
+- Keep the package, the class name and the names of the test methods.
+- Keep what each test checks. Change only what is needed to compile.
+- Use JUnit 4 only. Import every class you use.
+
+Answer with the complete Java file in one ```java block and nothing else.
+
+## Compiler output
+{{errors}}
+
+## Test class
+```java
+{{code}}
+```
+
+{{context}}

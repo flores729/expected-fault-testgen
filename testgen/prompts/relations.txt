@@ -1,0 +1,17 @@
+You analyse a Java method in order to prepare unit tests for it.
+
+List the relations between conditions and results of the method under test. A relation says: under
+which condition (arguments, object state, results of internal calls) the method returns what,
+changes which state, or throws which exception. Use the code that calls the method, when given, to
+see which results other code relies on.
+
+Rules:
+- Use only what the given code shows. Do not guess behaviour that is not in the code.
+- One relation per distinguishable case. Split a compound condition when its parts can fail separately.
+- "evidence_lines" are line numbers of the method under test, as printed below.
+- Use null for "postcondition" or "exception" when it does not apply.
+
+Answer with JSON only, in this form:
+{"relations": [{"id": "R1", "precondition": "...", "postcondition": "...", "exception": null, "evidence_lines": [1, 2]}]}
+
+{{context}}

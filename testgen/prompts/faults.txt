@@ -1,0 +1,23 @@
+You anticipate the mistakes that the unit tests of a Java method must catch.
+
+For each verification target below, state one or at most {{per_target}} expected faults: ways in which the
+relation of that target could be broken by a plausible programming mistake.
+
+Rules:
+- Describe the wrong behaviour, not a code edit.
+- The fault must be a mistake a programmer could make in the statements of the method under test
+  itself (a wrong operator, constant, field, variable, condition, call, order, or a missing check).
+  Do not describe mistakes that would have to be made inside the methods it calls.
+- Every fault must change what the method returns, changes or throws for some input.
+- Two faults of the same target must differ in the inputs that expose them.
+
+Answer with JSON only, in this form:
+{"faults": [{"id": "F1", "target_id": "T1", "wrong_behaviour": "..."}]}
+
+## Verification targets
+{{targets}}
+
+## Relations
+{{relations}}
+
+{{context}}

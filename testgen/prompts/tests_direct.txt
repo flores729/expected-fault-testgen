@@ -1,0 +1,23 @@
+You write JUnit 4 tests for a Java method.
+
+Write {{k}} test methods for the method under test below.
+
+Rules:
+- Package: {{package}}. Class name: {{test_class}}. The class must be public.
+- Name the test methods test_C1, test_C2, ... Annotate each with @Test.
+- One case per test method: one state of the object, one set of input values, and the result the
+  correct code gives for them.
+- Use JUnit 4 only (org.junit.Test, org.junit.Assert). No Mockito, no other libraries.
+- Assert the expected result of each test. Expect an exception only from the call that must throw
+  it and only of the class that call must throw: prepare the object it is called on and its arguments
+  before the try, then put that call alone in try / fail / catch, catching that class (one for each
+  such call), so that any other exception fails the test. Do not use @Test(expected = ...).
+- Assert on values that the method under test produces (return value, output, state), not only that
+  no exception is thrown.
+- Each test must be independent of the others and must not depend on the current date, time zone
+  or locale unless it sets them itself.
+- Import every class you use.
+
+Answer with the complete Java file in one ```java block and nothing else.
+
+{{method}}
